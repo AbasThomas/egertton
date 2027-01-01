@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EGERTTON</title>
+<meta name="description" content="Egertton is a singer, rapper and producer from Benin City. Eight letters, eight hand signs, ten songs on ten fingers.">
+<meta name="theme-color" content="#a90e14">
+<meta property="og:type" content="website">
+<meta property="og:title" content="EGERTTON">
+<meta property="og:description" content="Incantation music from Benin City.">
+<!-- On your live domain, make this an absolute URL: most social apps ignore relative ones. -->
+<meta property="og:image" content="./img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="./img/palms-l.webp" media="(min-width:760px)">
+<link rel="preload" as="image" href="./img/palms-s.webp" media="(max-width:759px)">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"MusicGroup","name":"Egertton","alternateName":"Eger","genre":["Hip-Hop","Rage","Afrobeats"],"foundingLocation":"Benin City, Nigeria","sameAs":["https://egertton.com/","https://open.spotify.com/artist/4Hz1UttsadDCW4xA41XKoV","https://music.apple.com/ng/artist/egertton/1721120435","https://www.youtube.com/@Egertton","https://instagram.com/egertton"]}
+</script>
+<script type="module" src="/src/main.ts"></script>
+</head>
+<body class="closed">
+<a class="skip" href="#sound">Skip to the music</a>
+
+<!-- The jacket: the ending -->
+<div id="jacket" class="jacket">
+  <div class="half left">
+    <div class="wool"></div><div class="hem"></div><div class="collar"></div>
+    <canvas class="chest" data-word="EGER" aria-hidden="true"></canvas>
+  </div>
+  <div class="half right">
+    <div class="wool"></div><div class="hem"></div><div class="collar"></div>
+    <canvas class="chest" data-word="TTON" aria-hidden="true"></canvas>
+  </div>
+  <div class="snaps" aria-hidden="true"></div>
+  <button id="undo" class="undo" type="button" disabled><span>Play it again</span></button>
+</div>
+
+<div id="strike" class="strike" aria-hidden="true"></div>
+<canvas id="bats" class="bats" aria-hidden="true"></canvas>
+<div id="sleeve" class="sleeve" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="mini" id="mini">
+    <button type="button" id="mini-toggle"><span id="mini-art"></span><i class="pp"></i></button>
+    <span class="mini-t"><span id="mini-title"></span><span id="mini-eq" class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+    <button type="button" id="mini-next" aria-label="Next song"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3l10 7-10 7zM14 3h3v14h-3z"/></svg></button>
+    <span class="bar"><b id="mini-bar"></b></span>
+  </div>
+  <button type="button" id="sound-toggle" class="ears" aria-pressed="false" aria-label="Turn sound effects on">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l6-5v16l-6-5H3z"/><path class="w" d="M16 8.5q3 3.5 0 7M18.5 5.5q6 6.5 0 13"/><path class="x" d="M16 9l6 6M22 9l-6 6"/></svg>
+  </button>
+  <button type="button" id="glasses" class="glasses" aria-pressed="false">
+    <svg viewBox="0 0 64 24" aria-hidden="true"><path d="M2 4h60v5q-2 1-2 4-1 9-13 9-10 0-11-9 0-3-4-3t-4 3q-1 9-11 9Q5 22 4 13q0-3-2-4z"/><path class="lens" d="M8 8h16q-1 11-8 11T8 8zM40 8h16q-1 11-8 11t-8-11z"/></svg>
+    <span>Red night</span>
+  </button>
+  <button type="button" id="menu-open" class="menu-open" aria-haspopup="dialog" aria-expanded="false"><i></i><span>Menu</span></button>
+</header>
+
+<nav id="nav" class="nav" aria-label="Chapters"></nav>
+
+<main>
+  <section class="scene midnight" id="welcome" data-letter="E" data-name="Welcome" style="--len:3.6">
+    <div class="stage">
+      <h1 class="sr">Egertton</h1>
+      <div class="photo" id="palms">
+        <img data-img="palms" alt="Egertton with both palms raised, in an open red varsity jacket and red-lensed glasses">
+      </div>
+      <p class="hello" aria-label="Obokhian"><span data-half="OBOK" aria-hidden="true"></span><span data-half="HIAN" aria-hidden="true"></span></p>
+      <div class="photo twin" data-twin="palms"><img data-img="palms-cut" alt=""><div class="eyes" aria-hidden="true"><i></i><i></i></div></div>
+      <p class="tota" aria-hidden="true">Tota</p>
+      <div class="gloss">
+        <p class="g1"><b>Obokhian</b> means welcome in Bini, the language of Benin City.</p>
+        <p class="g2"><b>Tota</b> means sit down. He shouts both of them on the same song.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene midnight" id="sound" data-letter="G" data-name="Sound" style="--len:5.4">
+    <div class="stage">
+      <div class="photo" id="hush"><img data-img="hush" alt="Egertton in profile, two fingers held to his lips"></div>
+      <canvas id="candles" aria-hidden="true"></canvas>
+      <div class="says" id="says"></div>
+      <div class="lens-red" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section class="scene midnight" id="ten" data-letter="E" data-name="Ten songs" style="--len:5">
+    <div class="stage">
+      <h2 class="sr">EGERTTON, the album: ten fingers, ten songs</h2>
+      <div class="photo" id="nails"><img data-img="nails" alt="Egertton holding both hands up to the camera, ten black nails and two silver bow rings"></div>
+      <div class="held" id="held" aria-hidden="true"></div>
+      <div class="photo twin" data-twin="nails">
+        <img data-img="nails-hands" alt="">
+        <div class="fingers" id="fingers"></div>
+      </div>
+      <div class="song">
+        <p class="song-name" id="song-name"></p>
+        <p id="song-meta"></p>
+        <a id="song-link" target="_blank" rel="noopener">Full song on Apple Music</a>
+      </div>
+      <ol class="tracks" id="tracks"></ol>
+      <div class="line">
+        <button type="button" class="round" id="play"><i class="pp"></i></button>
+        <div class="trace"><canvas id="wave" aria-hidden="true"></canvas><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Position in the preview"></div>
+        <span id="at">30-second preview</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene persimmon" id="masquerade" style="--len:3.6">
+    <div class="stage">
+      <p class="real" aria-hidden="true"><span>The mask</span><span>was real</span></p>
+      <canvas id="raffia" aria-label="A dancing raffia masquerade. Drag to spin it."></canvas>
+      <div class="drums">
+        <p>Cruel Santino filmed Obokhian with a real masquerade beside him, while a bat kept circling the crew. Drag it to spin it.</p>
+        <button type="button" class="play" id="drum"><i class="pp"></i><span>Make it dance</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene cobalt cuffed" id="watch" data-letter="R" data-name="Watch" style="--len:4">
+    <div class="stage">
+      <h2 class="sr">Videos</h2>
+      <div class="photo" id="point"><img data-img="point-cut" alt="Egertton pointing two fingers like a pistol"></div>
+      <ul class="reel" id="reel"></ul>
+    </div>
+  </section>
+
+  <section class="scene midnight" id="wall" data-letter="T" data-name="The wall" style="--len:2.6">
+    <div class="stage">
+      <div class="photo" id="wallphoto">
+        <img data-img="wall" alt="Egertton in a yellow leather jacket in front of a graffiti wall">
+        <canvas id="paint" width="1200" height="1600" aria-label="Spray paint on the wall behind him"></canvas>
+        <img data-img="wall-cut" alt="">
+      </div>
+      <div class="sign">
+        <h2>Skels, sign the wall</h2>
+        <p>Your paint goes up behind him and stays on this device.</p>
+        <div class="caps" id="caps" role="group" aria-label="Paint colour"></div>
+        <div class="acts">
+          <button type="button" id="can" aria-pressed="false">Pick up the can</button>
+          <button type="button" id="undo-paint">Undo</button>
+          <button type="button" id="wipe">Wipe</button>
+          <button type="button" id="save">Save photo</button>
+        </div>
+        <p class="said" id="wall-said" role="status"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene cuffed" id="records" data-letter="T" data-name="Records" style="--len:9">
+    <div class="stage">
+      <h2 class="sr">Every release</h2>
+      <p class="rel-name" id="rel-name" aria-hidden="true"></p>
+      <div class="photo" id="yellow"><img data-img="yellow-cut" alt="Egertton in a yellow leather jacket, hands folded, his record sleeves circling him"></div>
+      <div id="ring" class="ring"></div>
+      <div class="slip" aria-live="polite">
+        <p id="rel-when"></p><p id="rel-note"></p>
+        <div><button type="button" id="rel-prev" aria-label="Previous release"><i class="pp back"></i></button><button type="button" class="play" id="rel-play"><i class="pp"></i><span>Play</span></button><button type="button" id="rel-next" aria-label="Next release"><i class="pp"></i></button><a id="rel-link" target="_blank" rel="noopener">Apple Music</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene pink" id="party" data-letter="O" data-name="Eger Party" style="--len:3">
+    <div class="stage">
+      <div class="photo" id="partyphoto">
+        <img data-img="party" alt="Egertton in a white cap and a studded leather jacket, in a pink room of arches">
+        <canvas id="stones" aria-hidden="true"></canvas>
+        <div class="arch">
+          <h2>Eger Party</h2>
+          <ol id="partylist"></ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene flash cuffed" id="book" data-letter="N" data-name="Book him" style="--len:3">
+    <div class="stage">
+      <div class="bulb" id="bulb" aria-hidden="true"></div>
+      <div class="photo" id="brim"><img data-img="brim-cut" alt="Egertton looking down, tipping the brim of a red cap"></div>
+      <div class="book">
+        <h2>Book Egertton</h2>
+        <p>Shows, features, brand work and press all go through his press kit.</p>
+        <a class="big" href="https://canva.link/2qbsjf0qcq8u44r" target="_blank" rel="noopener">Open the press kit</a>
+      </div>
+      <div class="follow">
+        <ul>
+          <li><a href="https://open.spotify.com/artist/4Hz1UttsadDCW4xA41XKoV" target="_blank" rel="noopener">Spotify</a></li>
+          <li><a href="https://music.apple.com/ng/artist/egertton/1721120435" target="_blank" rel="noopener">Apple Music</a></li>
+          <li><a href="https://www.youtube.com/@Egertton" target="_blank" rel="noopener">YouTube</a></li>
+          <li><a href="https://instagram.com/egertton" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.tiktok.com/@egertton" target="_blank" rel="noopener">TikTok</a></li>
+          <li><a href="https://x.com/Egertton_" target="_blank" rel="noopener">X</a></li>
+        </ul>
+        <p class="credit">His official site is <a href="https://egertton.com" target="_blank" rel="noopener">egertton.com</a>.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<dialog id="menu" class="menu" aria-label="Menu"><div id="panels" class="panels"></div><button type="button" id="menu-close">Close</button></dialog>
+
+<dialog id="cinema" class="cinema" aria-label="Video player">
+  <div class="screen"></div>
+  <p class="bar"><span id="cinema-title"></span><a id="cinema-link" target="_blank" rel="noopener">Watch on YouTube</a><button type="button" id="cinema-close">Close</button></p>
+</dialog>
+<div class="grain" aria-hidden="true"></div>
+<div class="night" aria-hidden="true"></div>
+<div class="frames" aria-hidden="true"><svg viewBox="0 0 640 240"><path fill-rule="evenodd" d="M10 30H630V90Q612 96 608 130 596 226 476 226 372 226 356 130 352 98 320 98T284 130Q268 226 164 226 44 226 32 130 28 96 10 90zM68 62Q62 196 162 196 250 196 252 62zM388 62Q390 196 478 196 578 196 572 62z"/></svg></div>
+<noscript><style>.jacket,.night,.frames{display:none}</style><p style="padding:2rem">This site needs JavaScript. Listen to Egertton on <a href="https://open.spotify.com/artist/4Hz1UttsadDCW4xA41XKoV">Spotify</a>.</p></noscript>
+</body>
+</html>
