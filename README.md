@@ -18,6 +18,8 @@ Eight letters, eight photographs, eight hand signs. The entrance plays by itself
 - `src/lib/sleeve.ts`: finds the right cover for any song, and prints a plain sleeve if Apple cannot be reached
 - `src/lib/sfx.ts`: every sound effect, generated in code (no audio files)
 - `src/lib/candles.ts`: the three candles in the Sound scene
+- `src/data.ts` (`shows`): his shows, each with its event page. Copy a block to add one; the crowd spells its `city`
+- `src/lib/crowd.ts`, `src/scenes/shows.ts`: the view from the stage
 - `src/scenes/menu.ts`: the full-screen menu
 - `src/lib/raffia.ts`, `src/lib/bats.ts`: the masquerade and the bats
 - `src/lib/player.ts` also exports `pulse`: bass, level and hits read live from whatever is playing. Everything that moves to the music reads it

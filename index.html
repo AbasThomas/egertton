@@ -176,6 +176,19 @@
     </div>
   </section>
 
+  <section class="scene midnight cuffed" id="shows" data-title="Shows" style="--len:6">
+    <div class="stage">
+      <canvas id="crowd" aria-hidden="true"></canvas>
+      <div class="foh">
+        <h2>View from the stage</h2>
+        <p id="foh-tip">Swing the spotlight over the crowd. Press and they jump.</p>
+        <button type="button" class="play" id="drop"><i class="pp"></i><span>Play them Rebel</span></button>
+      </div>
+      <div class="cues" id="cues"></div>
+      <div class="nights" id="nights" role="group" aria-label="Choose a show"></div>
+    </div>
+  </section>
+
   <section class="scene flash cuffed" id="book" data-letter="N" data-name="Book him" style="--len:3">
     <div class="stage">
       <div class="bulb" id="bulb" aria-hidden="true"></div>
@@ -200,7 +213,7 @@
   </section>
 </main>
 
-<dialog id="menu" class="menu" aria-label="Menu"><div id="panels" class="panels"></div><button type="button" id="menu-close">Close</button></dialog>
+<dialog id="menu" class="menu" aria-label="Menu"><div id="panels" class="panels"></div><a href="#shows" id="menu-shows">Shows</a><button type="button" id="menu-close">Close</button></dialog>
 
 <dialog id="cinema" class="cinema" aria-label="Video player">
   <div class="screen"></div>

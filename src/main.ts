@@ -20,6 +20,7 @@ import { menu as panels } from './scenes/menu';
 import { records } from './scenes/records';
 import { party } from './scenes/party';
 import { book } from './scenes/book';
+import { shows } from './scenes/shows';
 
 history.scrollRestoration = 'manual';
 const lenis = new Lenis({ smoothWheel: !calm, lerp: .11 });
@@ -54,7 +55,7 @@ function menu() {
     const c = new Chenille(cv, [s.dataset.letter!], { yarn: ['#f3ecdc'], felt: '#0b0b0d', edge: '#b00f16', pile: 2.1 }); c.listen(a); dyes.push(c); a.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') sfx.play('tick', scenes.indexOf(s) / 7); }); return a;
   });
   document.addEventListener('click', e => { const a = (e.target as Element).closest<HTMLAnchorElement>('a[href^="#"]'); if (!a) return; e.preventDefault(); const id = a.hash.slice(1); if (document.body.classList.contains('closed')) enter(id); else go(id); });
-  let cur = -1, told = 0; const mark = () => { let i = 0; scenes.forEach((s, j) => { if (s.getBoundingClientRect().top < innerHeight * .5) i = j; }); if (i !== cur) { links[cur]?.removeAttribute('aria-current'); links[i].setAttribute('aria-current', 'true'); nav.classList.add('tell'); clearTimeout(told); told = window.setTimeout(() => nav.classList.remove('tell'), 1900); dyes[cur]?.dye('#f3ecdc'); dyes[i].dye('#f0aa1c'); cur = i; } };
+  let cur = -1, told = 0; const mark = () => { let i = 0; scenes.forEach((s, j) => { if (s.getBoundingClientRect().top < innerHeight * .5) i = j; }); if (i !== cur) { links[cur]?.removeAttribute('aria-current'); links[i].setAttribute('aria-current', 'true'); nav.classList.toggle('tell', scenes[i].getBoundingClientRect().bottom > innerHeight * 1.5); clearTimeout(told); told = window.setTimeout(() => nav.classList.remove('tell'), 1900); dyes[cur]?.dye('#f3ecdc'); dyes[i].dye('#f0aa1c'); cur = i; } };
   lenis.on('scroll', mark); mark();
 }
 
@@ -92,7 +93,7 @@ async function start() {
   await Promise.race([Promise.all([document.fonts.load("800 40px 'Anybody Variable'"), document.fonts.load("500 17px 'Schibsted Grotesk Variable'")]), new Promise(r => setTimeout(r, 1200))]).catch(() => {});
   jacket.dress(); menu(); glasses(); bat(); roll(); grain();
   const all = $$('.scene'); listen($('#sound-toggle'), () => { let id = 'welcome'; for (const s of all) if (s.getBoundingClientRect().top < innerHeight * .5) id = s.id; return id; }); player.on(s => sfx.duck(s.playing));
-  welcome(); sound(glide); ten(glide); masquerade(); watch(); wall(); records(glide); party(); book(again); depth();
+  welcome(); sound(glide); ten(glide); masquerade(); watch(); wall(); records(glide); party(); shows(glide); book(again); depth();
   panels(id => { const y = top(id) + 2; history.replaceState(null, '', '#' + id); setTimeout(() => { lenis.scrollTo(y, { immediate: true, force: true }); ScrollTrigger.update(); }, 60); }, () => lenis.stop(), () => lenis.start());
   await Promise.race([first, new Promise(r => setTimeout(r, 5000))]);
   rest = () => { imgs.slice(2).forEach(load); rest = () => {}; }; ScrollTrigger.refresh(); document.documentElement.classList.add('rolling'); enter();

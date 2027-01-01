@@ -47,15 +47,17 @@ export const FX = {
   rattle(k: Kit) { for (let i = 0; i < 5; i++) { k.tone({ f: r(1900, 2700), g: .1, d: .035, at: i * .075 + R() * .02, wave: 'triangle', pan: i % 2 ? .3 : -.3 }); k.noise({ f: 3200, q: 2, g: .1, d: .015, at: i * .075 }); } },
   flash(k: Kit) { k.noise({ type: 'highpass', f: 900, g: .5, d: .045, wet: .5 }); k.tone({ f: 170, to: 60, g: .35, d: .09 }); k.tone({ f: 2400, to: 9200, g: .012, a: .25, d: 1.2, at: .15 }); },
   lens(k: Kit, v: number) { k.noise({ f: 2800, q: 2, g: .22, d: .02 }); k.noise({ f: 3600, q: 2, g: .2, d: .018, at: .09 }); k.tone({ f: v ? 110 : 55, to: v ? 41 : 110, g: .4, a: .25, d: .8, at: .2, wet: .4 }); },
+  roar(k: Kit, v: number) { for (const [f, g] of [[430, .5], [820, .5], [1500, .3], [2600, .13]]) k.noise({ f, to: f * 1.25, q: .8, g: g * (.35 + v * .65), a: .12 + v * .3, d: .9 + v * 1.3, pan: r(-.5, .5), flap: r(5, 9), wet: .5 }); for (let i = 0; i < 2 + v * 5; i++) { const f = r(950, 2100); k.tone({ f, to: f * r(1.15, 1.5), g: .018, a: .08, d: r(.15, .4), at: r(.05, .8), pan: r(-1, 1), wet: .9 }); } },
+  phones(k: Kit, v: number) { for (let i = 0; i < 16; i++) k.noise({ f: r(3200, 6400), q: 5, g: r(.04, .12), d: .012, at: i * .05 + R() * .04, pan: v ? -.9 + i * .12 : r(-.9, .9), wet: .4 }); },
 } satisfies Record<string, (k: Kit, v: number) => void>;
 export type Name = keyof typeof FX;
 /** Levels, set by measuring each effect so the small ones sit under the big ones instead of vanishing. */
-const TRIM: Partial<Record<Name, number>> = { thunder: .85, bats: 3.6, swarm: 3.2, sleeve: 1.9, match: 2.4, blow: 1.3, crackle: 4, flip: 2.8, note: 5, panels: 2.4, tick: 1.8, rattle: 2.6, needle: 1.2, point: 1.3, lens: 1.1 };
+const TRIM: Partial<Record<Name, number>> = { thunder: .85, bats: 3.6, swarm: 3.2, sleeve: 1.9, match: 2.4, blow: 1.3, crackle: 4, flip: 2.8, note: 5, panels: 2.4, tick: 1.8, rattle: 2.6, needle: 1.2, point: 1.3, lens: 1.1, roar: 3.2, phones: 6 };
 export function strike(k: Kit, name: Name, v = 1) { const t = TRIM[name] ?? 1; (FX[name] as (k: Kit, v: number) => void)({ ctx: k.ctx, noise: s => k.noise({ ...s, g: s.g * t }), tone: s => k.tone({ ...s, g: s.g * t }) }, v); }
 
 /* ---------- the live mixer ---------- */
-const KEY = 'egertton-sound', GAP: Partial<Record<Name, number>> = { bats: 260, tick: 55, point: 110, thunder: 500, flip: 90, crackle: 20 };
-let ctx: AudioContext | null = null, k: Kit | null = null, master: GainNode, fx: GainNode, wind: GainNode, dust: GainNode, straw: GainNode, can: GainNode;
+const KEY = 'egertton-sound', GAP: Partial<Record<Name, number>> = { bats: 260, tick: 55, point: 110, thunder: 500, flip: 90, crackle: 20, roar: 320 };
+let ctx: AudioContext | null = null, k: Kit | null = null, master: GainNode, fx: GainNode, wind: GainNode, dust: GainNode, crowd: GainNode, straw: GainNode, can: GainNode;
 let want = true, music = false, place = ''; const last: Partial<Record<Name, number>> = {}, ears: ((on: boolean) => void)[] = [];
 try { want = localStorage.getItem(KEY) !== 'off'; } catch { /* private mode: sound starts on */ }
 export const audible = () => want && ctx?.state === 'running';
@@ -69,10 +71,10 @@ function build() {
   // things that run on: wind, the hush of the room, straw, the spray can
   const n = ctx.sampleRate * 4, buf = ctx.createBuffer(1, n, ctx.sampleRate), d = buf.getChannelData(0); for (let i = 0; i < n; i++) d[i] = R() * 2 - 1;
   const bed = (type: BiquadFilterType, f: number, q: number, lfo?: [rate: number, depth: number]) => { const s = ctx!.createBufferSource(), b = ctx!.createBiquadFilter(), g = ctx!.createGain(); s.buffer = buf; s.loop = true; b.type = type; b.frequency.value = f; b.Q.value = q; g.gain.value = 0; s.connect(b).connect(g).connect(fx); s.start(0, R() * 3); if (lfo) { const o = ctx!.createOscillator(), m = ctx!.createGain(); o.frequency.value = lfo[0]; m.gain.value = lfo[1]; o.connect(m).connect(b.frequency); o.start(); } return g; };
-  wind = bed('bandpass', 360, 1.6, [.13, 190]); dust = bed('lowpass', 130, .5); straw = bed('bandpass', 2900, .6, [7, 700]); can = bed('bandpass', 5200, .7); mix(); ctx.onstatechange = tell;
+  wind = bed('bandpass', 360, 1.6, [.13, 190]); dust = bed('lowpass', 130, .5); straw = bed('bandpass', 2900, .6, [7, 700]); can = bed('bandpass', 5200, .7); crowd = bed('bandpass', 640, .7, [.21, 190]); mix(); ctx.onstatechange = tell;
 }
 /** Set the room for the scene and step back when a song is on. */
-function mix() { if (!ctx) return; const q = music ? 0 : 1; ease(wind, q * (place === 'welcome' ? .1 : place === 'masquerade' ? .06 : 0), .8); ease(dust, q * (['welcome', 'sound', 'ten', 'wall'].includes(place) ? .16 : .05), .8); ease(fx, music ? .5 : 1, .4); }
+function mix() { if (!ctx) return; const q = music ? 0 : 1; ease(wind, q * (place === 'welcome' ? .1 : place === 'masquerade' ? .06 : 0), .8); ease(dust, q * (['welcome', 'sound', 'ten', 'wall'].includes(place) ? .16 : .05), .8); ease(crowd, place === 'shows' ? (music ? .1 : .17) : 0, .7); ease(fx, music ? .5 : 1, .4); }
 
 export const sfx = {
   play(name: Name, v = 1) { if (!audible() || !k || document.hidden) return; const t = performance.now(); if (t - (last[name] ?? -1e9) < (GAP[name] ?? 70)) return; last[name] = t; strike(k, name, v); },

@@ -35,6 +35,18 @@ export const notes: Record<string, string> = {
   'Eger Party': 'Six songs for December in Lagos.',
 };
 
+/**
+ * Shows he was billed for, oldest first. Every one is taken from its event page (url).
+ * To add one: copy a block. city is what the phones in the crowd spell, so keep it short.
+ * mood picks the lights: 'white' (all-white rave), 'park' (open air, dusk to dark) or 'red' (late, indoors).
+ */
+export interface Show { name: string; day: string; iso: string; when: string; place: string; city: string; note: string; url: string; mood: 'white' | 'park' | 'red' }
+export const shows: Show[] = [
+  { name: 'Heat Wave Vibe Room', day: '18 Apr', iso: '2026-04-18', when: 'Saturday 18 April 2026', place: 'Lagos Island, Lagos', city: 'LAGOS', note: 'An all-white rave, with Egertton billed as the headliner.', url: 'https://www.jetronticket.com/heatwaveafrica', mood: 'white' },
+  { name: 'Thirstyclub999 x Unrlsd x 333', day: '15 Aug', iso: '2026-08-15', when: 'Saturday 15 August 2026, 6\u00a0pm to 3\u00a0am', place: 'City Park, Wuse 2, Abuja', city: 'ABUJA', note: 'On the bill with Odumodublvck, PsychoYP, Straffitti, Wave$tar and Scottyolorin.', url: 'https://www.jetronticket.com/thirstyclubunrlsd333', mood: 'park' },
+  { name: 'Antag Fest Lagos', day: '14 Dec', iso: '2026-12-14', when: 'Monday 14 December 2026, 10\u00a0pm to 3\u00a0am', place: 'La Madison Place, Lekki, Lagos', city: 'LEKKI', note: 'On the bill with Zaylevelten, Scottyolorin, Wavestar and DaveTheOracle.', url: 'https://exa.theexhibit.co/events/AFL-2026-t8wdcw9p8', mood: 'red' },
+];
+
 /** Nail positions measured on the 3276 x 4096 photograph, left thumb to right thumb. */
 export const nails: [x: number, y: number, rx: number, ry: number, deg: number][] = [
   [300, 2202, 50, 20, 20], [698, 1622, 33, 53, 2], [1092, 1560, 43, 56, 14], [1248, 1672, 39, 49, 12], [1452, 1938, 33, 40, 26],
